@@ -3,7 +3,7 @@ from pathlib import Path
 import edge_tts
 
 VOICE = "id-ID-ArdiNeural"
-RATE = "+12%"
+RATE = "+15%"
 
 def get_dur(path):
     r = subprocess.run(
@@ -43,11 +43,13 @@ async def main():
     all_words = []
     scenes_out = []
     audio_files = []
+    scene_starts = []
     offset = 0.0
 
     for i, sc in enumerate(cfg["scenes"]):
         mp3 = pub / f"_part_{i}.mp3"
         words, dur = await gen_tts(sc["vo_text"], mp3)
+        scene_starts.append(offset)
         for w in words:
             all_words.append({"text": w["text"], "start": round(offset + w["start"], 3), "end": round(offset + w["end"], 3)})
         sc_copy = dict(sc)
@@ -58,19 +60,46 @@ async def main():
         offset += dur
 
     (pub / "_list.txt").write_text("\n".join(audio_files), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "_list.txt", "-c", "copy", "audio.mp3"], cwd=pub, check=True)
-    for f in pub.glob("_part_*.mp3"):
-        f.unlink()
-    (pub / "_list.txt").unlink()
+    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "_list.txt", "-c", "copy", "_voice.mp3"], cwd=pub, check=True)
+
+    # Generate subtle pop SFX for scene transitions using FFmpeg
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "lavfi", "-i",
+        "aevalsrc=0.22*sin(2*PI*(320+900*t)*t)*exp(-22*t):d=0.14:s=44100",
+        "_pop.wav"
+    ], cwd=pub, check=True)
+
+    # Mix voice + transition pops at each scene start
+    inputs = ["-i", "_voice.mp3"]
+    filter_parts = ["[0:a]volume=1.0[v0]"]
+    mix_labels = "[v0]"
+    for idx, st in enumerate(scene_starts):
+        inputs += ["-i", "_pop.wav"]
+        ms = int(st * 1000)
+        lbl = f"p{idx}"
+        filter_parts.append(f"[{idx+1}:a]adelay={ms}|{ms},volume=0.45[{lbl}]")
+        mix_labels += f"[{lbl}]"
+    n_mix = 1 + len(scene_starts)
+    filter_parts.append(f"{mix_labels}amix=inputs={n_mix}:duration=first:normalize=0[out]")
+
+    subprocess.run(
+        ["ffmpeg", "-y"] + inputs + ["-filter_complex", ";".join(filter_parts), "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", "audio.mp3"],
+        cwd=pub, check=True
+    )
+
+    for f in list(pub.glob("_part_*.mp3")) + [pub / "_list.txt", pub / "_voice.mp3", pub / "_pop.wav"]:
+        if f.exists():
+            f.unlink()
 
     data = {
-        "use_avatar": bool(cfg.get("use_avatar", False)) and (pub / "avatar.jpg").exists(),
+        "use_avatar": bool(cfg.get("use_avatar", False)),
+        "has_avatar_img": (pub / "avatar.jpg").exists(),
         "totalDuration": round(offset, 3),
         "scenes": scenes_out,
         "words": all_words,
     }
     (pub / "render_data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Audio & render_data.json siap! Total durasi: {offset:.2f}s")
+    print(f"Audio + SFX & render_data.json siap! Total durasi: {offset:.2f}s")
 
 if __name__ == "__main__":
     asyncio.run(main())
