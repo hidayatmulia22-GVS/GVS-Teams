@@ -1,0 +1,41 @@
+{
+  "use_avatar": true,
+  "scenes": [
+    {
+      "type": "compare_cards",
+      "theme": "dark",
+      "badge": "STOP!",
+      "label": "JANGAN LANGGANAN DULU",
+      "left_title": "Tool Video Pro",
+      "left_price": "Rp1,5jt/bln",
+      "left_sub": "Bayar Tiap Bulan",
+      "right_title": "Remotion + GitHub",
+      "right_price": "Rp0 GRATIS",
+      "right_sub": "Otomatis 1080p",
+      "vo_text": "Stop bayar langganan tool video mahal tiap bulan. Semua animasi ini sekarang bisa jalan otomatis dan gratis!"
+    },
+    {
+      "type": "terminal_typing",
+      "theme": "light",
+      "badge": "STEP 1",
+      "label": "AUTO RENDER CLOUD",
+      "win_title": "github-actions — remotion",
+      "lines": [
+        "$ git push origin main",
+        "> Generating AI Voice (edge-tts)...",
+        "> Rendering Remotion 1080x1920...",
+        "OK: out.mp4 SIAP DI GOOGLE DRIVE"
+      ],
+      "vo_text": "Pertama, cukup kirim skrip JSON dari HP ke GitHub. Server cloud langsung merender animasi dan suara secara otomatis."
+    },
+    {
+      "type": "highlight_card",
+      "theme": "dark",
+      "badge": "STEP 2",
+      "label": "KUALITAS MOTION GRAPHICS",
+      "headline": "4-7 Video Per Hari Tanpa HP Panas",
+      "subtext": "Subtitle karaoke presisi, efek ketik terminal, dan avatar bisa dinyalakan atau dimatikan sesuai kebutuhan konten.",
+      "vo_text": "Kedua, kamu bisa produksi empat sampai tujuh video per hari tanpa bikin HP panas, dengan hasil setara editor profesional."
+    }
+  ]
+}

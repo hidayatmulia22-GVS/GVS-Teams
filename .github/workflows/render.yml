@@ -1,0 +1,46 @@
+name: Render Video GVSTeams
+on:
+  push:
+    paths:
+      - "skrip.json"
+      - "src/**"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python deps & rclone
+        run: |
+          pip install edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+
+      - name: Generate AI Voice & Timings
+        run: python3 scripts/prepare_audio.py
+
+      - name: Install Remotion & Render MP4
+        run: |
+          npm install
+          npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20
+
+      - name: Upload to Google Drive & Notify Discord
+        env:
+          RCLONE_CONF_B64: ${{ secrets.RCLONE_CONF_B64 }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
+          OUTNAME="$(date +%Y%m%d)_GVS_REMOTION_$(date +%H%M%S).mp4"
+          mv out.mp4 "$OUTNAME"
+          rclone copy "$OUTNAME" gdrive:GVSTeams_Video/
+          LINK=$(rclone link "gdrive:GVSTeams_Video/$OUTNAME")
+          curl -s -H "Content-Type: application/json" -X POST \
+            -d "{\"content\":\"Video Remotion Pro siap di Google Drive ($OUTNAME): $LINK\"}" \
+            "$DISCORD_WEBHOOK_URL"
