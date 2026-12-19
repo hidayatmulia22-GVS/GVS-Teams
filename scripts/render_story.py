@@ -234,7 +234,7 @@ async def main():
         "-vf", f"ass={ass_path}",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest",
-        "out/video.mp4"
+        "out.mp4"
     ], check=True)
     print(f"✅ Story video ({style_name}) selesai! Durasi: {offset:.2f}s")
 
