@@ -3,62 +3,50 @@
   "scenes": [
     {
       "type": "price_tag",
-      "wall": "green",
-      "banner": "GRATIS TOTAL",
-      "old_price": "Rp1,5jt / bulan",
-      "price": "Rp0",
-      "sub": "TANPA LANGGANAN",
-      "vo_text": "Stop bayar satu koma lima juta per bulan cuma buat bikin video animasi."
+      "wall": "red",
+      "banner": "BOROS LISTRIK",
+      "vo_text": "Pompa pabrik nyala terus-menerus bikin tagihan listrik melonjak tajam!",
+      "old_price": "Rp 50 Jt",
+      "price": "Rp 25 Jt",
+      "sub": "Hemat 50% Energi Listrik"
     },
     {
       "type": "sticky_note",
-      "wall": "orange",
-      "banner": "RAHASIA PIPELINE",
-      "badge": "AUTO STUDIO",
-      "card_title": "Bikin Video 60fps dari HP",
-      "card_sub": "Tanpa edit manual, tanpa memori penuh, langsung jadi.",
-      "note_text": "Ada 1 trik biar HP gak panas ↓",
-      "vo_text": "Sekarang kamu bisa bikin video animasi enam puluh FPS langsung dari HP tanpa edit manual."
+      "wall": "blue",
+      "banner": "SOLUSI INVERTER",
+      "vo_text": "Inverter atau VFD mengatur kecepatan motor pompa secara pintar dan otomatis.",
+      "badge": "VFD PUMP",
+      "card_title": "Kontrol Frekuensi",
+      "card_sub": "Otomasi Cerdas",
+      "note_text": "Putaran motor pompa disesuaikan kebutuhan debit air pipa."
     },
     {
       "type": "connect_nodes",
-      "wall": "blue",
-      "banner": "SAMBUNGIN KE CLOUD",
-      "left_icon": "📱",
-      "left_name": "Termux",
-      "left_sub": "Kirim JSON",
-      "right_icon": "☁️",
-      "right_name": "GitHub",
-      "right_sub": "Render 60fps",
-      "vo_text": "Kuncinya sambungin Termux di HP langsung ke GitHub Actions di cloud."
-    },
-    {
-      "type": "download_bar",
       "wall": "teal",
-      "banner": "RENDER OTOMATIS",
-      "repo_name": "GVS-Teams / Remotion",
-      "repo_sub": "Edge-TTS + Animasi React 60fps",
-      "pills": ["⚡ 60 FPS", "🎙️ Suara AI", "📂 Auto Drive"],
-      "bar_label": "rendering video...",
-      "vo_text": "Sekali push skrip JSON, server langsung bikin suara AI, render animasi, dan upload ke Google Drive."
+      "banner": "CARA KERJA",
+      "vo_text": "Sensor membaca tekanan pipa, lalu inverter langsung menyesuaikan suplai frekuensi listrik.",
+      "left_name": "Sensor Tekanan",
+      "left_sub": "Deteksi Realtime",
+      "right_name": "Inverter Motor",
+      "right_sub": "Kontrol Kecepatan"
     },
     {
       "type": "limit_cards",
-      "wall": "red",
-      "banner": "GAK ADA LIMIT",
-      "left_title": "BEBAN HP",
-      "left_val": "0%",
-      "right_title": "PRODUKSI",
-      "right_val": "7/HARI",
-      "vo_text": "Beban HP nol persen, tapi kamu bisa cetak sampai tujuh video berkualitas tiap hari."
+      "wall": "orange",
+      "banner": "HASIL EFISIENSI",
+      "vo_text": "Tekanan air tetap stabil dan mesin pompa tahan bertahun-tahun lebih lama!",
+      "left_title": "Konvensional",
+      "left_val": "Tekanan Kasar",
+      "right_title": "Pakai Inverter",
+      "right_val": "Tekanan Stabil"
     },
     {
       "type": "comment_box",
       "wall": "purple",
-      "banner": "KOMEN \"GVS\"",
-      "keyword": "GVS",
-      "cta_pill": "komen \"GVS\" → panduan setup gratis",
-      "vo_text": "Mau tahu cara setup lengkapnya? Komen GVS sekarang, nanti aku kirim panduannya!"
+      "banner": "OPTIMALKAN PABRIK",
+      "vo_text": "Mau efisiensi listrik pabrik naik dua kali lipat? Komen sekarang juga!",
+      "keyword": "INVERTER",
+      "cta_pill": "komen \"INVERTER\" -> panduan gratis"
     }
   ]
 }
