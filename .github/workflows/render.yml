@@ -22,13 +22,28 @@ jobs:
           pip install edge-tts
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
 
-      - name: Generate AI Voice & Timings
+      - name: Detect Render Mode
+        id: mode
+        run: |
+          M=$(python3 -c "import json; print(json.load(open('skrip.json')).get('mode','remotion'))")
+          echo "type=$M" >> $GITHUB_OUTPUT
+
+      - name: Render Story Video (AI Image + FFmpeg)
+        if: steps.mode.outputs.type == 'story'
+        env:
+          HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 scripts/render_story.py
+
+      - name: Generate AI Voice & Timings (Remotion)
+        if: steps.mode.outputs.type != 'story'
         env:
           HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 scripts/prepare_audio.py
 
       - name: Install Remotion & Render MP4
+        if: steps.mode.outputs.type != 'story'
         run: |
           npm install
           npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20
