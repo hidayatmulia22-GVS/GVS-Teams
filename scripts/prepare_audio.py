@@ -93,7 +93,7 @@ async def main():
     # Generate subtle modern lo-fi pulse BGM (volume sangat tipis di belakang suara)
     subprocess.run([
         "ffmpeg", "-y", "-f", "lavfi", "-i",
-        f"aevalsrc=0.035*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*2*t))+0.015*sin(2*PI*220*t)*exp(-4*mod(t,0.5)):d={offset+0.5}:s=44100",
+        f"aevalsrc=0.035*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*2*t))+0.015*sin(2*PI*220*t)*(0.5+0.5*sin(2*PI*4*t)):d={offset+0.5}:s=44100",
         "_bgm.wav"
     ], cwd=pub, check=True)
 
