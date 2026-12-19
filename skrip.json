@@ -1,41 +1,78 @@
 {
-  "use_avatar": true,
+  "use_avatar": false,
   "scenes": [
     {
-      "type": "compare_cards",
+      "type": "clock_status",
       "theme": "dark",
-      "badge": "STOP!",
-      "label": "JANGAN LANGGANAN DULU",
-      "left_title": "Tool Video Pro",
-      "left_price": "Rp1,5jt/bln",
-      "left_sub": "Bayar Tiap Bulan",
-      "right_title": "Remotion + GitHub",
-      "right_price": "Rp0 GRATIS",
-      "right_sub": "Otomatis 1080p",
-      "vo_text": "Stop bayar langganan tool video mahal tiap bulan. Semua animasi ini sekarang bisa jalan otomatis dan gratis!"
+      "kicker": "01 / AUTO VIDEO ENGINE · GVSTEAMS",
+      "headline_1": "Bikin video pro otomatis",
+      "headline_2": "langsung dari HP.",
+      "highlight": "otomatis",
+      "win_title": "github-actions — render.yml",
+      "win_tag": "CLOUD",
+      "timer_label": "WAKTU RENDER CLOUD",
+      "target_seconds": 112,
+      "left_label": "✕ CARA LAMA",
+      "left_text": "Edit manual berjam-jam, HP panas, memori penuh.",
+      "right_label": "✓ PIPELINE KITA",
+      "right_text": "Kirim JSON dari Termux, server render 1080p gratis.",
+      "vo_text": "Ini cara bikin video motion graphics kualitas studio secara otomatis langsung dari HP, tanpa edit manual dan tanpa bikin HP panas."
     },
     {
-      "type": "terminal_typing",
+      "type": "choice_click",
       "theme": "light",
-      "badge": "STEP 1",
-      "label": "AUTO RENDER CLOUD",
-      "win_title": "github-actions — remotion",
-      "lines": [
-        "$ git push origin main",
-        "> Generating AI Voice (edge-tts)...",
-        "> Rendering Remotion 1080x1920...",
-        "OK: out.mp4 SIAP DI GOOGLE DRIVE"
+      "kicker": "02 / ARSITEKTUR · REMOTION CLOUD",
+      "headline_1": "Jangan render di HP,",
+      "headline_2": "lempar ke Cloud.",
+      "highlight": "lempar ke Cloud.",
+      "win_title": "termux — gvsteams-video",
+      "win_tag": "ENGINE",
+      "command": "$ git push origin main",
+      "q_step": "STEP 01 / 03",
+      "question": "Pilih mesin render yang paling efisien?",
+      "options": [
+        { "text": "A. Render FFmpeg Lokal di Termux", "tag": "Kaku & Berat" },
+        { "text": "B. Remotion + GitHub Actions", "tag": "Gratis & Pro" }
       ],
-      "vo_text": "Pertama, cukup kirim skrip JSON dari HP ke GitHub. Server cloud langsung merender animasi dan suara secara otomatis."
+      "selected_index": 1,
+      "footer_note": "Remotion dipilih — animasi UI 30fps siap jalan di cloud",
+      "vo_text": "Kuncinya jangan render video di HP. Cukup kirim skrip JSON dari Termux ke GitHub, lalu biarkan Remotion di GitHub Actions yang bekerja."
     },
     {
-      "type": "highlight_card",
+      "type": "checklist_toggle",
       "theme": "dark",
-      "badge": "STEP 2",
-      "label": "KUALITAS MOTION GRAPHICS",
-      "headline": "4-7 Video Per Hari Tanpa HP Panas",
-      "subtext": "Subtitle karaoke presisi, efek ketik terminal, dan avatar bisa dinyalakan atau dimatikan sesuai kebutuhan konten.",
-      "vo_text": "Kedua, kamu bisa produksi empat sampai tujuh video per hari tanpa bikin HP panas, dengan hasil setara editor profesional."
+      "kicker": "03 / PIPELINE · OTOMATISASI PENUH",
+      "headline_1": "Susun skrip JSON,",
+      "headline_2": "semua jalan sendiri.",
+      "highlight": "skrip JSON,",
+      "win_title": "GVS-Teams — Auto Render",
+      "win_tag": "WORKFLOW",
+      "plan_cmd": "/render-pipeline",
+      "checks": [
+        "Langkah 01 · Buat suara AI bahasa Indonesia (Edge-TTS)",
+        "Langkah 02 · Render animasi UI & subtitle di Remotion",
+        "Langkah 03 · Upload otomatis via Rclone ke Google Drive"
+      ],
+      "toggle_title": "/auto-publish",
+      "toggle_sub": "Kirim link hasil render langsung ke Discord",
+      "badges": ["Google Drive", "Discord Bot", "Rp0 Gratis"],
+      "vo_text": "Begitu skrip masuk, workflow otomatis membuat suara AI, merender animasi lengkap dengan subtitle, lalu mengunggahnya ke Google Drive dan mengirim link ke Discord."
+    },
+    {
+      "type": "stepper_progress",
+      "theme": "light",
+      "kicker": "04 / MODE OTONOM · SKALA HARIAN",
+      "headline_1": "Jalan terus sampai",
+      "headline_2": "siap posting.",
+      "highlight": "siap posting.",
+      "cmd_pill": "/gvsteams-auto",
+      "steps": [
+        { "num": "01", "title": "Push JSON" },
+        { "num": "02", "title": "Cloud Render" },
+        { "num": "03", "title": "Link Discord" }
+      ],
+      "bottom_note": "Target 4–7 konten berkualitas tinggi setiap hari, 0% beban HP.",
+      "vo_text": "Hasilnya, kamu bisa produksi empat sampai tujuh video seperti ini setiap hari tanpa sentuh aplikasi edit. Mau sistem ini dipakai untuk konten apa lagi? Tulis di komentar!"
     }
   ]
 }
