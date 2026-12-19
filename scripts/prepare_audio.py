@@ -4,6 +4,7 @@ import edge_tts
 
 VOICE = "id-ID-ArdiNeural"
 RATE = "+18%"
+HF_TTS_URL = os.environ.get("HF_TTS_URL", "").strip()
 ELEVEN_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 ELEVEN_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB").strip()
 
@@ -13,6 +14,18 @@ def get_dur(path):
         capture_output=True, text=True, check=True
     )
     return float(r.stdout.strip())
+
+def gen_hf_tts(text, out_mp3):
+    payload = json.dumps({"text": text, "language": "id"}).encode("utf-8")
+    req = urllib.request.Request(HF_TTS_URL, data=payload, headers={"Content-Type": "application/json"})
+    raw_wav = str(out_mp3) + ".wav"
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        Path(raw_wav).write_bytes(resp.read())
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", raw_wav, "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+    Path(raw_wav).unlink(missing_ok=True)
 
 def gen_elevenlabs(text, out_mp3):
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE_ID}"
@@ -29,15 +42,23 @@ def gen_elevenlabs(text, out_mp3):
 
 async def gen_tts(text, out_mp3):
     words = []
-    used_eleven = False
-    if ELEVEN_KEY:
+    used_custom = False
+
+    if HF_TTS_URL:
+        try:
+            gen_hf_tts(text, out_mp3)
+            used_custom = True
+        except Exception as e:
+            print(f"HF TTS fallback: {e}")
+
+    if not used_custom and ELEVEN_KEY:
         try:
             gen_elevenlabs(text, out_mp3)
-            used_eleven = True
+            used_custom = True
         except Exception as e:
-            print(f"ElevenLabs fallback ke Edge-TTS: {e}")
+            print(f"ElevenLabs fallback: {e}")
 
-    if not used_eleven:
+    if not used_custom:
         try:
             comm = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary")
         except TypeError:
@@ -112,7 +133,7 @@ async def main():
         "words": all_words,
     }
     (pub / "render_data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"V4.5 Audio siap! Total durasi: {offset:.2f}s")
+    print(f"Audio siap! Total durasi: {offset:.2f}s")
 
 if __name__ == "__main__":
     asyncio.run(main())

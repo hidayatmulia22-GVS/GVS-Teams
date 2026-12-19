@@ -23,6 +23,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
 
       - name: Generate AI Voice & Timings
+        env:
+          HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 scripts/prepare_audio.py
 
       - name: Install Remotion & Render MP4
