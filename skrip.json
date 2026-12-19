@@ -1,78 +1,64 @@
 {
-  "use_avatar": false,
+  "use_avatar": true,
   "scenes": [
     {
-      "type": "clock_status",
-      "theme": "dark",
-      "kicker": "01 / AUTO VIDEO ENGINE · GVSTEAMS",
-      "headline_1": "Bikin video pro otomatis",
-      "headline_2": "langsung dari HP.",
-      "highlight": "otomatis",
-      "win_title": "github-actions — render.yml",
-      "win_tag": "CLOUD",
-      "timer_label": "WAKTU RENDER CLOUD",
-      "target_seconds": 112,
-      "left_label": "✕ CARA LAMA",
-      "left_text": "Edit manual berjam-jam, HP panas, memori penuh.",
-      "right_label": "✓ PIPELINE KITA",
-      "right_text": "Kirim JSON dari Termux, server render 1080p gratis.",
-      "vo_text": "Ini cara bikin video motion graphics kualitas studio secara otomatis langsung dari HP, tanpa edit manual dan tanpa bikin HP panas."
+      "type": "price_tag",
+      "wall": "green",
+      "banner": "GRATIS TOTAL",
+      "old_price": "Rp1,5jt / bulan",
+      "price": "Rp0",
+      "sub": "TANPA LANGGANAN",
+      "vo_text": "Stop bayar satu koma lima juta per bulan cuma buat bikin video animasi."
     },
     {
-      "type": "choice_click",
-      "theme": "light",
-      "kicker": "02 / ARSITEKTUR · REMOTION CLOUD",
-      "headline_1": "Jangan render di HP,",
-      "headline_2": "lempar ke Cloud.",
-      "highlight": "lempar ke Cloud.",
-      "win_title": "termux — gvsteams-video",
-      "win_tag": "ENGINE",
-      "command": "$ git push origin main",
-      "q_step": "STEP 01 / 03",
-      "question": "Pilih mesin render yang paling efisien?",
-      "options": [
-        { "text": "A. Render FFmpeg Lokal di Termux", "tag": "Kaku & Berat" },
-        { "text": "B. Remotion + GitHub Actions", "tag": "Gratis & Pro" }
-      ],
-      "selected_index": 1,
-      "footer_note": "Remotion dipilih — animasi UI 30fps siap jalan di cloud",
-      "vo_text": "Kuncinya jangan render video di HP. Cukup kirim skrip JSON dari Termux ke GitHub, lalu biarkan Remotion di GitHub Actions yang bekerja."
+      "type": "sticky_note",
+      "wall": "orange",
+      "banner": "RAHASIA PIPELINE",
+      "badge": "AUTO STUDIO",
+      "card_title": "Bikin Video 60fps dari HP",
+      "card_sub": "Tanpa edit manual, tanpa memori penuh, langsung jadi.",
+      "note_text": "Ada 1 trik biar HP gak panas ↓",
+      "vo_text": "Sekarang kamu bisa bikin video animasi enam puluh FPS langsung dari HP tanpa edit manual."
     },
     {
-      "type": "checklist_toggle",
-      "theme": "dark",
-      "kicker": "03 / PIPELINE · OTOMATISASI PENUH",
-      "headline_1": "Susun skrip JSON,",
-      "headline_2": "semua jalan sendiri.",
-      "highlight": "skrip JSON,",
-      "win_title": "GVS-Teams — Auto Render",
-      "win_tag": "WORKFLOW",
-      "plan_cmd": "/render-pipeline",
-      "checks": [
-        "Langkah 01 · Buat suara AI bahasa Indonesia (Edge-TTS)",
-        "Langkah 02 · Render animasi UI & subtitle di Remotion",
-        "Langkah 03 · Upload otomatis via Rclone ke Google Drive"
-      ],
-      "toggle_title": "/auto-publish",
-      "toggle_sub": "Kirim link hasil render langsung ke Discord",
-      "badges": ["Google Drive", "Discord Bot", "Rp0 Gratis"],
-      "vo_text": "Begitu skrip masuk, workflow otomatis membuat suara AI, merender animasi lengkap dengan subtitle, lalu mengunggahnya ke Google Drive dan mengirim link ke Discord."
+      "type": "connect_nodes",
+      "wall": "blue",
+      "banner": "SAMBUNGIN KE CLOUD",
+      "left_icon": "📱",
+      "left_name": "Termux",
+      "left_sub": "Kirim JSON",
+      "right_icon": "☁️",
+      "right_name": "GitHub",
+      "right_sub": "Render 60fps",
+      "vo_text": "Kuncinya sambungin Termux di HP langsung ke GitHub Actions di cloud."
     },
     {
-      "type": "stepper_progress",
-      "theme": "light",
-      "kicker": "04 / MODE OTONOM · SKALA HARIAN",
-      "headline_1": "Jalan terus sampai",
-      "headline_2": "siap posting.",
-      "highlight": "siap posting.",
-      "cmd_pill": "/gvsteams-auto",
-      "steps": [
-        { "num": "01", "title": "Push JSON" },
-        { "num": "02", "title": "Cloud Render" },
-        { "num": "03", "title": "Link Discord" }
-      ],
-      "bottom_note": "Target 4–7 konten berkualitas tinggi setiap hari, 0% beban HP.",
-      "vo_text": "Hasilnya, kamu bisa produksi empat sampai tujuh video seperti ini setiap hari tanpa sentuh aplikasi edit. Mau sistem ini dipakai untuk konten apa lagi? Tulis di komentar!"
+      "type": "download_bar",
+      "wall": "teal",
+      "banner": "RENDER OTOMATIS",
+      "repo_name": "GVS-Teams / Remotion",
+      "repo_sub": "Edge-TTS + Animasi React 60fps",
+      "pills": ["⚡ 60 FPS", "🎙️ Suara AI", "📂 Auto Drive"],
+      "bar_label": "rendering video...",
+      "vo_text": "Sekali push skrip JSON, server langsung bikin suara AI, render animasi, dan upload ke Google Drive."
+    },
+    {
+      "type": "limit_cards",
+      "wall": "red",
+      "banner": "GAK ADA LIMIT",
+      "left_title": "BEBAN HP",
+      "left_val": "0%",
+      "right_title": "PRODUKSI",
+      "right_val": "7/HARI",
+      "vo_text": "Beban HP nol persen, tapi kamu bisa cetak sampai tujuh video berkualitas tiap hari."
+    },
+    {
+      "type": "comment_box",
+      "wall": "purple",
+      "banner": "KOMEN \"GVS\"",
+      "keyword": "GVS",
+      "cta_pill": "komen \"GVS\" → panduan setup gratis",
+      "vo_text": "Mau tahu cara setup lengkapnya? Komen GVS sekarang, nanti aku kirim panduannya!"
     }
   ]
 }
