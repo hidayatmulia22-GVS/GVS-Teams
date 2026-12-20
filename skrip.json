@@ -1,41 +1,47 @@
 {
-  "mode": "story",
-  "style": "fact",
+  "use_avatar": true,
   "scenes": [
     {
-      "headline": "ZONA TERLARANG PENERBANGAN",
-      "vo_text": "Pernahkah Anda sadar? Hampir tidak ada pesawat komersial yang berani melintasi titik terdalam Kutub Selatan.",
-      "image_prompt": "Cinematic wide shot of a lone commercial airplane flying towards a massive, endless white ice desert under a dark, moody sky."
+      "type": "price_tag",
+      "wall": "red",
+      "banner": "LAPORAN PALSU",
+      "vo_text": "Laporan harian pabrik Anda bilang semua aman? Itu bohong besar.",
+      "old_price": "100%",
+      "price": "85%",
+      "sub": "Kapasitas Hilang Diam-Diam"
     },
     {
-      "headline": "JARAK TERLALU JAUH",
-      "vo_text": "Regulasi ETOPS melarangnya. Tidak ada bandara darurat dalam radius ribuan kilometer jika terjadi kegagalan mesin.",
-      "image_prompt": "Top-down satellite view of Antarctica, glowing red warning circles around a tiny plane icon, surrounded by vast empty ocean."
+      "type": "sticky_note",
+      "wall": "orange",
+      "banner": "MICRO STOPPAGE",
+      "vo_text": "Mesin nyala 8 jam, tapi berhenti 5 menit tiap jam gerus profit!",
+      "note_text": "Gaji jalan, target meleset, penalti klien menunggu di depan!"
     },
     {
-      "headline": "GANGGUAN NAVIGASI EKSTREM",
-      "vo_text": "Medan magnet di kutub sangat kuat, mampu mengacaukan kompas dan alat navigasi paling canggih sekalipun.",
-      "image_prompt": "Close-up of a cockpit flight display flickering with static, a mechanical compass spinning wildly, cold blue cockpit lighting."
+      "type": "limit_cards",
+      "wall": "blue",
+      "banner": "HIDDEN COST",
+      "vo_text": "Berhenti percaya laporan manual sekarang juga.",
+      "card_title": "Downtime Nyata",
+      "card_sub": "Gerus profit bersih pabrik secara senyap"
     },
     {
-      "headline": "BAHAYA BAHAN BAKAR BEKU",
-      "vo_text": "Suhu ekstrem hingga minus 80 derajat bisa membekukan bahan bakar jet dan mematikan mesin seketika.",
-      "image_prompt": "Macro shot of jagged ice crystals forming on a metallic airplane wing, jet engine turbine spinning in a heavy blizzard."
+      "type": "connect_nodes",
+      "wall": "purple",
+      "banner": "REAL-TIME MONITOR",
+      "vo_text": "Pantau mesin secara langsung sebelum terlambat.",
+      "left_name": "Manual",
+      "left_sub": "Penuh Rekayasa",
+      "right_name": "Sensor",
+      "right_sub": "Akurat & Cepat"
     },
     {
-      "headline": "PUTUS KOMUNIKASI TOTAL",
-      "vo_text": "Di sini sinyal satelit menghilang. Pilot akan terbang buta tanpa bantuan radar atau komunikasi darat.",
-      "image_prompt": "A tall radio tower completely encased in thick ice, radio waves disappearing into a dark stormy sky, low angle dramatic shot."
-    },
-    {
-      "headline": "ALAM TANPA AMPUN",
-      "vo_text": "Melintasi Antartika bukan sekadar soal jarak, tapi melawan keganasan alam yang tidak mengenal ampun.",
-      "image_prompt": "Dramatic silhouette of a pilot looking out the cockpit window at massive, jagged white mountain ranges during an orange sunset."
-    },
-    {
-      "headline": "IKUTI FAKTA UNIK",
-      "vo_text": "Itulah alasan langit Antartika tetap sunyi. Follow untuk fakta sains yang jarang diketahui orang lain!",
-      "image_prompt": "3D motion graphic of a globe spinning to reveal the South Pole, glowing text 'Follow for More' appearing in center."
+      "type": "comment_box",
+      "wall": "green",
+      "banner": "AUDIT PABRIK",
+      "vo_text": "Amankan profit pabrik Anda sekarang.",
+      "keyword": "PABRIK",
+      "cta_pill": "komen \"PABRIK\" -> audit kerugian gratis"
     }
   ]
 }
