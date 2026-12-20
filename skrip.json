@@ -4,44 +4,45 @@
     {
       "type": "price_tag",
       "wall": "red",
-      "banner": "LAPORAN PALSU",
-      "vo_text": "Laporan harian pabrik Anda bilang semua aman? Itu bohong besar.",
+      "banner": "MESIN MODAR MENDADAK",
+      "vo_text": "82% pabrik boncos diem-diem gara-gara mesin modar mendadak!",
       "old_price": "100%",
-      "price": "85%",
-      "sub": "Kapasitas Hilang Diam-Diam"
+      "price": "82% Rugi",
+      "sub": "Downtime merusak profit pabrik!"
     },
     {
       "type": "sticky_note",
       "wall": "orange",
-      "banner": "MICRO STOPPAGE",
-      "vo_text": "Mesin nyala 8 jam, tapi berhenti 5 menit tiap jam gerus profit!",
-      "note_text": "Gaji jalan, target meleset, penalti klien menunggu di depan!"
+      "banner": "SEPELE TAPI FATAL",
+      "vo_text": "Lu kira telat ganti pelumas itu sepele? Sangat fatal!",
+      "note_text": "Pelumas telat = Komponen hancur!"
     },
     {
       "type": "limit_cards",
       "wall": "blue",
-      "banner": "HIDDEN COST",
-      "vo_text": "Berhenti percaya laporan manual sekarang juga.",
-      "card_title": "Downtime Nyata",
-      "card_sub": "Gerus profit bersih pabrik secara senyap"
+      "banner": "DATA SENSOR CMMS",
+      "vo_text": "Data sensor CMMS langsung bocorin suhu naik 5 derajat!",
+      "card_title": "Suhu Mesin Naik",
+      "card_sub": "Duit lu langsung terbakar!"
     },
     {
-      "type": "connect_nodes",
-      "wall": "purple",
-      "banner": "REAL-TIME MONITOR",
-      "vo_text": "Pantau mesin secara langsung sebelum terlambat.",
-      "left_name": "Manual",
-      "left_sub": "Penuh Rekayasa",
-      "right_name": "Sensor",
-      "right_sub": "Akurat & Cepat"
+      "type": "download_bar",
+      "wall": "teal",
+      "banner": "PASANG CMMS SEKARANG",
+      "vo_text": "Pasang CMMS sekarang, pangkas maintenance 30% instan!",
+      "bar_label": "Install CMMS Otomatis",
+      "pills": [
+        "Otomatis",
+        "Hemat 30%"
+      ]
     },
     {
       "type": "comment_box",
       "wall": "green",
-      "banner": "AUDIT PABRIK",
-      "vo_text": "Amankan profit pabrik Anda sekarang.",
-      "keyword": "PABRIK",
-      "cta_pill": "komen \"PABRIK\" -> audit kerugian gratis"
+      "banner": "AMANKAN PABRIK",
+      "vo_text": "Ketik komen di bawah untuk solusi CMMS gratis!",
+      "keyword": "CMMS",
+      "cta_pill": "komen 'CMMS' -> panduan gratis"
     }
   ]
 }
