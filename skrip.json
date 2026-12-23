@@ -4,45 +4,61 @@
     {
       "type": "price_tag",
       "wall": "red",
-      "banner": "MESIN MODAR MENDADAK",
-      "vo_text": "82% pabrik boncos diem-diem gara-gara mesin modar mendadak!",
-      "old_price": "100%",
-      "price": "82% Rugi",
-      "sub": "Downtime merusak profit pabrik!"
+      "banner": "KANTOR AI GRATIS",
+      "vo_text": "Bikin kantor agen AI gak perlu modal jutaan, cukup pakai HP doang!",
+      "old_price": "Rp 5 Juta/bln",
+      "price": "Rp 0",
+      "sub": "Modal HP Aja"
+    },
+    {
+      "type": "download_bar",
+      "wall": "blue",
+      "banner": "PAKAI MAUSBOT",
+      "vo_text": "Kenalan sama Mausbot, agen AI ringan yang bisa jalan langsung di HP kamu.",
+      "repo_name": "mausbot/ai-agent",
+      "pills": [
+        "Gratis",
+        "Ringan"
+      ],
+      "bar_label": "Install di HP..."
+    },
+    {
+      "type": "connect_nodes",
+      "wall": "purple",
+      "banner": "ATUR TIM AI",
+      "vo_text": "Sambungkan Mausbot ke Telegram dan API gratis buat jadi asisten pribadimu.",
+      "left_name": "Mausbot",
+      "left_sub": "Otak Agent",
+      "right_name": "HP Kamu",
+      "right_sub": "Kantor 24 Jam"
     },
     {
       "type": "sticky_note",
       "wall": "orange",
-      "banner": "SEPELE TAPI FATAL",
-      "vo_text": "Lu kira telat ganti pelumas itu sepele? Sangat fatal!",
-      "note_text": "Pelumas telat = Komponen hancur!"
+      "banner": "BAGI TUGASNYA",
+      "vo_text": "Tinggal kasih perintah, tim AI langsung riset, nulis, sampai balas chat otomatis.",
+      "badge": "AUTO WORKFLOW",
+      "card_title": "Tugas Tim AI",
+      "card_sub": "Jalan di Background",
+      "note_text": "Riset & Draft Konten Selesai!"
     },
     {
       "type": "limit_cards",
-      "wall": "blue",
-      "banner": "DATA SENSOR CMMS",
-      "vo_text": "Data sensor CMMS langsung bocorin suhu naik 5 derajat!",
-      "card_title": "Suhu Mesin Naik",
-      "card_sub": "Duit lu langsung terbakar!"
-    },
-    {
-      "type": "download_bar",
       "wall": "teal",
-      "banner": "PASANG CMMS SEKARANG",
-      "vo_text": "Pasang CMMS sekarang, pangkas maintenance 30% instan!",
-      "bar_label": "Install CMMS Otomatis",
-      "pills": [
-        "Otomatis",
-        "Hemat 30%"
-      ]
+      "banner": "KERJA LEBIH CEPAT",
+      "vo_text": "Kerjaan beres hitungan menit tanpa perlu nyewa karyawan tambahan lagi.",
+      "left_title": "Manual",
+      "left_val": "5 Jam/Hari",
+      "right_title": "Mausbot AI",
+      "right_val": "5 Menit"
     },
     {
       "type": "comment_box",
       "wall": "green",
-      "banner": "AMANKAN PABRIK",
-      "vo_text": "Ketik komen di bawah untuk solusi CMMS gratis!",
-      "keyword": "CMMS",
-      "cta_pill": "komen 'CMMS' -> panduan gratis"
+      "banner": "MAU TUTORIALNYA?",
+      "vo_text": "Mau panduan lengkap cara setting Mausbot di HP? Langsung komen sekarang!",
+      "keyword": "MAUSBOT",
+      "cta_pill": "komen \"MAUSBOT\" -> panduan gratis"
     }
   ]
 }
