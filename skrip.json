@@ -1,44 +1,52 @@
 {
   "mode": "story",
-  "style": "news",
-  "bgm_mood": "news",
-  "voice_persona": "ardi_tegas",
-  "brand_signoff": "GVSTeams",
-  "signature_message": "Jangan cuma jadi penonton perubahan AI. Simpan video ini, kuasai alatnya hari ini.",
+  "style": "cinematic",
+  "bgm_mood": "cinematic",
+  "voice_persona": "andrew_mentor",
+  "brand_signoff": "Belajar Buat Video AI",
+  "signature_message": "Cuma dua puluh sembilan ribu sekali bayar. Klik link di bio sekarang sebelum harga naik.",
   "signature_speaker": "siti_story",
   "scenes": [
     {
-      "headline": "BOMBASTIS AI 2026",
+      "headline": "CUMA MODAL HP",
       "speaker": "emma_enerjik",
       "emotion": "shock",
-      "sfx": "news_sting",
-      "vo_text": "Stop! Mulai sekarang, bikin video kelas TV nggak butuh biaya sepeser pun!",
-      "image_prompt": "Breaking news broadcast studio desk glowing red and blue screens, dramatic journalism lighting"
+      "sfx": "boom",
+      "vo_text": "Stop! Video peta satelit sinematik sekeren ini, ternyata cuma dibuat dari HP!",
+      "image_prompt": "Ultra realistic 3D topographic satellite map view of Indonesian archipelago from low orbit, glowing golden coastlines and volcanic islands, dramatic clouds, National Geographic style, 8k"
     },
     {
-      "headline": "TIM AI OTOMATIS",
-      "speaker": "ardi_tegas",
+      "headline": "TANPA LAPTOP MAHAL",
+      "speaker": "andrew_mentor",
       "emotion": "authority",
       "sfx": "whoosh",
-      "vo_text": "Cukup dari satu HP, mesin berita AI bisa riset, nulis, sampai edit otomatis.",
-      "image_prompt": "Modern Indonesian creator holding glowing smartphone in dark minimalist studio, cinematic rim light"
+      "vo_text": "Banyak orang kira bikin video AI kayak gini butuh PC mahal dan skill ribet.",
+      "image_prompt": "Zoomed 3D satellite imagery of Lake Toba supervolcano crater in North Sumatra, dramatic misty sunrise lighting, realistic mountain terrain relief, cinematic aerial perspective"
     },
     {
-      "headline": "BANYAK SUARA GRATIS",
-      "speaker": "andrew_mentor",
+      "headline": "LENGKAP OTOMATIS",
+      "speaker": "gadis_cerah",
       "emotion": "hype",
       "sfx": "pop",
-      "vo_text": "Delapan karakter suara berbeda, efek emosi, dan transisi cepat bikin penonton betah.",
-      "image_prompt": "Professional podcast condenser microphone glowing warm amber inside moody soundproof studio"
+      "vo_text": "Padahal dari ide, naskah, gambar, suara narator, sampai subtitle, semua jalan otomatis!",
+      "image_prompt": "Futuristic 3D satellite globe over Southeast Asia with glowing golden data routes connecting islands, dark deep ocean, cinematic blue and amber lighting, ultra detailed"
     },
     {
-      "headline": "YANG CEPAT MENANG",
+      "headline": "12 SKILL VIDEO AI",
       "speaker": "dimas_deep",
       "emotion": "tension",
       "sfx": "riser",
-      "vo_text": "Masalahnya bukan alatnya mahal, tapi siapa yang bergerak duluan sebelum semua orang sadar.",
-      "image_prompt": "Dramatic hourglass on dark glass table with golden sand reflecting city skyline at night"
+      "vo_text": "Di Belajar Buat Video AI, kamu dapat panduan lengkap plus starterpack dua belas skill siap pakai.",
+      "image_prompt": "Dramatic satellite zoom into glowing Jakarta city lights at night from space, golden highway arteries illuminating the coast, atmospheric clouds, hyper realistic 8k"
+    },
+    {
+      "headline": "RP 29 RIBU SEKALI",
+      "speaker": "andrew_mentor",
+      "emotion": "hype",
+      "sfx": "pop",
+      "vo_text": "Bisa dipakai buat TikTok, Reels, dan Shorts dari HP, laptop, atau komputer kamu.",
+      "image_prompt": "Cinematic close-up aerial satellite view of dramatic Mount Bromo caldera in Java Indonesia bathed in golden sunrise mist, sharp topographic shadows, film color grade"
     }
   ],
-  "_triggered_at": "2026-12-25 20:20:06 WIB (Viral Studio v3.0)"
+  "_triggered_at": "2026-12-25 20:45:21 WIB (Peta Satelit 3D v3.0)"
 }
