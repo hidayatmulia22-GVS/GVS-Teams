@@ -1,66 +1,41 @@
 {
   "mode": "story",
   "style": "cinematic",
-  "bgm_mood": "hype|news|drama",
-  "voice_persona": "ardi_tegas",
-  "brand_signoff": "GVSTeams",
-  "signature_message": "Teknologi itu alat, tapi keberanian mencoba adalah kunci masa depanmu. Jangan cuma jadi penonton di tanah sendiri.",
-  "signature_speaker": "siti_story",
+  "bgm_mood": "cinematic",
+  "voice_persona": "ardi_deep",
+  "brand_signoff": "Belajar Buat Video AI",
+  "signature_message": "Mulai dari HP yang ada di tanganmu hari ini. Yang cepat belajar, dialah yang menang.",
   "scenes": [
     {
-      "headline": "MODAL RECEH MEWAH",
-      "speaker": "ardi_tegas",
+      "headline": "CUMA MODAL HP",
       "emotion": "shock",
-      "sfx": "boom",
-      "vo_text": "Gila sih! Cuma modal dua puluh sembilan ribu, video kamu bisa sekelas Hollywood!",
-      "image_prompt": "Cinematic 3D satellite zoom from deep space crashing down towards the Indonesian archipelago, neon digital grid overlays, dramatic lighting.",
-      "broll_prompt": "Fast motion clouds moving over a 3D topographic map of Jakarta, glowing data points."
+      "vo_text": "Stop! Video peta satelit sinematik sekeren ini, ternyata cukup dibuat dari HP!",
+      "image_prompt": "Ultra realistic 3D topographic satellite map view of Indonesian archipelago from low orbit, glowing golden coastlines, volcanic islands, dramatic clouds, National Geographic style, 8k"
     },
     {
-      "headline": "STOP JADI PENONTON",
-      "speaker": "emma_enerjik",
-      "emotion": "tension",
-      "sfx": "whoosh",
-      "vo_text": "Capek nggak sih liat orang lain viral terus, padahal kamu punya HP canggih?",
-      "image_prompt": "Cinematic 3D globe spinning with glowing connection lines from Indonesia to the world, dark aesthetic, high contrast.",
-      "broll_prompt": "Digital data streams flowing through a 3D map of Southeast Asia, futuristic interface."
-    },
-    {
-      "headline": "HANYA DARI HP",
-      "speaker": "andrew_mentor",
+      "headline": "TANPA PC MAHAL",
       "emotion": "authority",
-      "sfx": "news_sting",
-      "vo_text": "Sini saya bisikin, rahasia bikin video AI berkelas dunia cuma pake jempol doang.",
-      "image_prompt": "A glowing 3D digital smartphone floating above a detailed 3D terrain map of Java island, golden hour lighting.",
-      "broll_prompt": "Close up of 3D mountains and cities on a digital map pulsing with light."
+      "vo_text": "Banyak orang kira bikin video AI kayak gini butuh laptop mahal dan skill ribet.",
+      "image_prompt": "Detailed 3D aerial satellite view of Lake Toba volcanic caldera in North Sumatra, golden sunrise light over misty mountain terrain relief, ultra crisp photorealistic"
     },
     {
-      "headline": "SEKALI BAYAR SAJA",
-      "speaker": "gadis_cerah",
+      "headline": "SEMUA OTOMATIS",
+      "emotion": "neutral",
+      "vo_text": "Padahal ide, naskah, gambar, narator, sampai subtitle sekarang jalan otomatis dari HP.",
+      "image_prompt": "Futuristic glowing 3D satellite globe centered on Southeast Asia and Indonesia with golden fiber optic light arcs connecting islands over dark deep ocean, cinematic 8k"
+    },
+    {
+      "headline": "12 SKILL SIAP PAKAI",
+      "emotion": "tension",
+      "vo_text": "Di Belajar Buat Video AI, kamu dapat panduan lengkap plus dua belas skill siap pakai.",
+      "image_prompt": "Nighttime 3D satellite view of Java island and Jakarta metropolitan glowing golden city lights and highways from space, thin glowing clouds, hyper realistic 8k"
+    },
+    {
+      "headline": "RP 29 RIBU SEKALI",
       "emotion": "hype",
-      "sfx": "pop",
-      "vo_text": "Nggak ada biaya bulanan, akses seumur hidup, dapet semua trik rahasia konten kreator.",
-      "image_prompt": "3D satellite view of the Indonesian coastline with shimmering gold water and digital price tag 29.000 floating.",
-      "broll_prompt": "Dynamic camera rotation around a 3D render of the Earth showing Indonesia in the center."
-    },
-    {
-      "headline": "BURUAN JOIN",
-      "speaker": "dimas_deep",
-      "emotion": "empathy",
-      "sfx": "riser",
-      "vo_text": "Ribuan orang udah curi start. Jangan sampe kamu ketinggalan kereta lagi tahun ini.",
-      "image_prompt": "Cinematic night view of Indonesia from space with glowing city lights and thousands of digital avatars popping up.",
-      "broll_prompt": "Hyper-lapse of a 3D digital map of Indonesia filling with glowing blue nodes."
-    },
-    {
-      "headline": "KETIK MAU SEKARANG",
-      "speaker": "siti_story",
-      "emotion": "signature",
-      "sfx": "signature_chime",
-      "vo_text": "Ketik 'MAU' di komen, saya kirim link rahasianya sekarang juga sebelum harga naik!",
-      "image_prompt": "Cinematic sunrise over the horizon of Earth, ultra-realistic 3D satellite view, text-free dramatic atmosphere.",
-      "broll_prompt": "Slow zoom out from Indonesia into the vast starry galaxy, cinematic lens flare."
+      "vo_text": "Cuma dua puluh sembilan ribu sekali bayar, langsung siap bikin konten TikTok, Reels, dan Shorts.",
+      "image_prompt": "Dramatic aerial satellite shot of Mount Bromo volcanic crater in East Java at golden hour sunrise, glowing mist valleys, sharp shadows, National Geographic 8k"
     }
   ],
-  "_triggered_at": "2026-12-25 20:53:30 WIB"
+  "_triggered_at": "2026-12-25 21:12:24 WIB (Studio Clean v3.1)"
 }
