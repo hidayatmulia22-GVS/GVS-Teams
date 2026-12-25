@@ -1,64 +1,42 @@
 {
-  "use_avatar": true,
+  "mode": "story",
+  "style": "cinematic",
   "scenes": [
     {
-      "type": "price_tag",
-      "wall": "red",
-      "banner": "KANTOR AI GRATIS",
-      "vo_text": "Bikin kantor agen AI gak perlu modal jutaan, cukup pakai HP doang!",
-      "old_price": "Rp 5 Juta/bln",
-      "price": "Rp 0",
-      "sub": "Modal HP Aja"
+      "headline": "DANAU PALING MEMATIKAN",
+      "vo_text": "Tahukah kamu danau indah ini sebenarnya adalah kawah supervolcano paling mematikan di dunia?",
+      "image_prompt": "Aerial cinematic drone shot of Lake Toba caldera in North Sumatra at misty golden sunrise, towering volcanic cliffs surrounding deep blue water, dramatic volumetric fog, ultra detailed photorealistic 8k, no text, no watermark"
     },
     {
-      "type": "download_bar",
-      "wall": "blue",
-      "banner": "PAKAI MAUSBOT",
-      "vo_text": "Kenalan sama Mausbot, agen AI ringan yang bisa jalan langsung di HP kamu.",
-      "repo_name": "mausbot/ai-agent",
-      "pills": [
-        "Gratis",
-        "Ringan"
-      ],
-      "bar_label": "Install di HP..."
+      "headline": "LETUSAN 74.000 TAHUN LALU",
+      "vo_text": "Tujuh puluh empat ribu tahun lalu letusannya memuntahkan ribuan kilometer kubik magma ke langit.",
+      "image_prompt": "Colossal ancient supervolcano eruption at twilight, massive glowing magma fountain and towering pyroclastic ash cloud reaching stratosphere, violent volcanic lightning, epic apocalyptic scale, photorealistic cinema still, no text, no watermark"
     },
     {
-      "type": "connect_nodes",
-      "wall": "purple",
-      "banner": "ATUR TIM AI",
-      "vo_text": "Sambungkan Mausbot ke Telegram dan API gratis buat jadi asisten pribadimu.",
-      "left_name": "Mausbot",
-      "left_sub": "Otak Agent",
-      "right_name": "HP Kamu",
-      "right_sub": "Kantor 24 Jam"
+      "headline": "BUMI GELAP TOTAL",
+      "vo_text": "Debu vulkanik tebal menutup matahari dan memicu musim dingin ekstrem di seluruh bumi.",
+      "image_prompt": "Thick dark volcanic ash clouds blocking out the sun over a frozen prehistoric landscape, falling grey ash like snow, dim eerie amber horizon, bleak volcanic winter atmosphere, photorealistic 8k, no text, no watermark"
     },
     {
-      "type": "sticky_note",
-      "wall": "orange",
-      "banner": "BAGI TUGASNYA",
-      "vo_text": "Tinggal kasih perintah, tim AI langsung riset, nulis, sampai balas chat otomatis.",
-      "badge": "AUTO WORKFLOW",
-      "card_title": "Tugas Tim AI",
-      "card_sub": "Jalan di Background",
-      "note_text": "Riset & Draft Konten Selesai!"
+      "headline": "AMBANG KEPUNAHAN MANUSIA",
+      "vo_text": "Suhu global anjlok drastis hingga populasi manusia purba nyaris punah tersisa ribuan jiwa saja.",
+      "image_prompt": "Small group of prehistoric early humans huddled around a tiny campfire inside a rocky shelter during a freezing ash storm, dramatic chiaroscuro warm firelight against cold blue volcanic winter, cinematic film frame, no text, no watermark"
     },
     {
-      "type": "limit_cards",
-      "wall": "teal",
-      "banner": "KERJA LEBIH CEPAT",
-      "vo_text": "Kerjaan beres hitungan menit tanpa perlu nyewa karyawan tambahan lagi.",
-      "left_title": "Manual",
-      "left_val": "5 Jam/Hari",
-      "right_title": "Mausbot AI",
-      "right_val": "5 Menit"
+      "headline": "LAHIRNYA KALDERA RAKSASA",
+      "vo_text": "Runtuhan kaldera raksasa itu kemudian terisi air hujan selama ribuan tahun menjadi Danau Toba.",
+      "image_prompt": "Majestic wide shot of a gigantic collapsed volcanic crater slowly filling with crystal clear rainwater under clearing storm clouds, lush green tropical hills emerging along the rim, epic cinematic scale, photorealistic 8k, no text, no watermark"
     },
     {
-      "type": "comment_box",
-      "wall": "green",
-      "banner": "MAU TUTORIALNYA?",
-      "vo_text": "Mau panduan lengkap cara setting Mausbot di HP? Langsung komen sekarang!",
-      "keyword": "MAUSBOT",
-      "cta_pill": "komen \"MAUSBOT\" -> panduan gratis"
+      "headline": "RAKSASA YANG TERTIDUR",
+      "vo_text": "Kini Toba tertidur tenang namun dapur magmanya masih aktif jauh di bawah Pulau Samosir.",
+      "image_prompt": "Split-level cinematic cross-section visual of serene Lake Toba and lush Samosir Island on top with glowing molten magma chamber pulsing deep beneath the earth crust below, dramatic contrast, hyper-detailed scientific visualization, no text, no watermark"
+    },
+    {
+      "headline": "SIAP HADAPI ALAM",
+      "vo_text": "Alam selalu memberi peringatan dini dan manusia wajib siap menghadapi skenario terburuknya.",
+      "image_prompt": "Lone hiker standing on a high mountain ridge overlooking Lake Toba under dramatic sunlit clouds breaking through storm skies, sense of awe and preparedness, cinematic wide angle lens, photorealistic 8k, no text, no watermark"
     }
-  ]
+  ],
+  "_triggered_at": "2026-12-25 18:58:56 WIB"
 }
