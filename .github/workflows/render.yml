@@ -18,7 +18,7 @@ jobs:
       - name: Detect Render Mode
         id: mode
         run: |
-          M=$(python3 -c "import json; print(json.load(open('skrip.json')).get('mode','remotion').lower())")
+          M=$(python3 -c "import json; print(json.load(open('skrip.json')).get('mode','remotion').lower())" 2>/tmp/render_err.log)
           echo "type=$M" >> $GITHUB_OUTPUT
       - name: Install Core Free Deps & rclone
         run: |
@@ -35,7 +35,7 @@ jobs:
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
           [ -n "$YT_COOKIES_B64" ] && echo "$YT_COOKIES_B64" | base64 -d > ~/.yt_cookies.txt || true
-      - name: Render Story / News / Split / Drama (Viral Studio v3.0 - 100% FREE)
+      - name: Render Story / News / Split / Drama (Studio Clean v3.2)
         if: steps.mode.outputs.type == 'story'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -43,7 +43,9 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python3 scripts/render_story.py
+        run: |
+          set -o pipefail
+          python3 scripts/render_story.py 2>&1 | tee /tmp/render_err.log
       - name: Render Clipper / AI Edit (100% FREE)
         if: steps.mode.outputs.type == 'clipper' || steps.mode.outputs.type == 'ai_edit'
         env:
@@ -52,15 +54,19 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python3 scripts/render_clipper.py
-      - name: Generate Free Multi-Voice Audio (Remotion)
+        run: |
+          set -o pipefail
+          python3 scripts/render_clipper.py 2>&1 | tee /tmp/render_err.log
+      - name: Generate Free Audio (Remotion)
         if: steps.mode.outputs.type != 'story' && steps.mode.outputs.type != 'clipper' && steps.mode.outputs.type != 'ai_edit'
-        run: python3 scripts/prepare_audio.py
+        run: |
+          set -o pipefail
+          python3 scripts/prepare_audio.py 2>&1 | tee /tmp/render_err.log
       - name: Install Remotion & Render MP4
         if: steps.mode.outputs.type != 'story' && steps.mode.outputs.type != 'clipper' && steps.mode.outputs.type != 'ai_edit'
         run: |
-          npm install
-          npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20
+          set -o pipefail
+          npm install && npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20 2>&1 | tee /tmp/render_err.log
       - name: Upload to Google Drive & Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -72,6 +78,16 @@ jobs:
           LINK=$(rclone link "gdrive:GVSTeams_Video/$OUTNAME")
           INFO=""
           [ -f work_studio/render_summary.txt ] && INFO=" ($(cat work_studio/render_summary.txt))"
-          MSG="Video GVSTeams siap [$OUTNAME]$INFO: $LINK"
+          MSG="✅ Video siap [$OUTNAME]$INFO: $LINK"
+          PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'content': sys.argv[1]}))" "$MSG")
+          curl -s -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
+      - name: Notify Discord on Failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          ERR=$(tail -n 6 /tmp/render_err.log 2>/dev/null | tr '\n' ' ' | cut -c1-350)
+          [ -z "$ERR" ] && ERR="Cek log GitHub Actions run #${{ github.run_number }}."
+          MSG="❌ Render GitHub Actions GAGAL (run #${{ github.run_number }}): $ERR"
           PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'content': sys.argv[1]}))" "$MSG")
           curl -s -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"

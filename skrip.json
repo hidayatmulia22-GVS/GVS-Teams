@@ -1,10 +1,41 @@
 {
-  "voice": "dimas_deep",
-  "script_ref": "skrip_clean_tech_v1.json",
-  "emotion": "authoritative",
-  "signature_message": "GVSTeams - High Ticket AI Solutions",
-  "music_track": "ambient_tech_minimalist",
   "mode": "story",
   "style": "cinematic",
-  "_triggered_at": "2026-12-25 21:39:24 WIB"
+  "bgm_mood": "cinematic",
+  "voice_persona": "ardi_deep",
+  "brand_signoff": "Belajar Buat Video AI",
+  "signature_message": "Mulai dari HP yang ada di tanganmu hari ini. Yang cepat belajar, dialah yang menang.",
+  "scenes": [
+    {
+      "headline": "CUMA MODAL HP",
+      "emotion": "shock",
+      "vo_text": "Stop! Video peta satelit sinematik sekeren ini, ternyata cukup dibuat dari HP!",
+      "image_prompt": "Ultra realistic 3D topographic satellite map view of Indonesian archipelago from low orbit, glowing golden coastlines, volcanic islands, dramatic clouds, National Geographic style, 8k"
+    },
+    {
+      "headline": "TANPA PC MAHAL",
+      "emotion": "authority",
+      "vo_text": "Banyak orang kira bikin video AI kayak gini butuh laptop mahal dan skill ribet.",
+      "image_prompt": "Detailed 3D aerial satellite view of Lake Toba volcanic caldera in North Sumatra, golden sunrise light over misty mountain terrain relief, ultra crisp photorealistic"
+    },
+    {
+      "headline": "SEMUA OTOMATIS",
+      "emotion": "neutral",
+      "vo_text": "Padahal ide, naskah, gambar, narator, sampai subtitle sekarang jalan otomatis dari HP.",
+      "image_prompt": "Futuristic glowing 3D satellite globe centered on Southeast Asia and Indonesia with golden fiber optic light arcs connecting islands over dark deep ocean, cinematic 8k"
+    },
+    {
+      "headline": "12 SKILL SIAP PAKAI",
+      "emotion": "tension",
+      "vo_text": "Di Belajar Buat Video AI, kamu dapat panduan lengkap plus dua belas skill siap pakai.",
+      "image_prompt": "Nighttime 3D satellite view of Java island and Jakarta metropolitan glowing golden city lights and highways from space, thin glowing clouds, hyper realistic 8k"
+    },
+    {
+      "headline": "RP 29 RIBU SEKALI",
+      "emotion": "hype",
+      "vo_text": "Cuma dua puluh sembilan ribu sekali bayar, langsung siap bikin konten TikTok, Reels, dan Shorts.",
+      "image_prompt": "Dramatic aerial satellite shot of Mount Bromo volcanic crater in East Java at golden hour sunrise, glowing mist valleys, sharp shadows, National Geographic 8k"
+    }
+  ],
+  "_triggered_at": "2026-12-25 22:01:23 WIB (Studio Clean v3.2 6/6 CF-FLUX)"
 }

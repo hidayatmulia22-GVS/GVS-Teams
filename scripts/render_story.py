@@ -71,24 +71,19 @@ def fetch_visual(tag: str, prompt: str, style: str, seed: int, allow_broll: bool
                         if vr.status_code == 200 and len(vr.content) > 50_000: used.add(u); vid_path.write_bytes(vr.content); return vid_path, True, "Pexels"
         except Exception as exc: print(f"[BROLL][Pexels skip {tag}] {exc}")
 
-    nv = os.getenv("NVIDIA_API_KEY", "").strip()
-    if nv and requests is not None:
-        try:
-            r = requests.post("https://ai.api.nvidia.com/v1/genai/stabilityai/stable-diffusion-3-medium", headers={"Authorization": f"Bearer {nv}", "Accept": "application/json"}, json={"prompt": full_prompt[:900], "cfg_scale": 5, "aspect_ratio": "9:16", "seed": seed, "steps": 30}, timeout=60)
-            if r.status_code == 200 and (b64 := r.json().get("image")) and (sv := _save_img(stem, base64.b64decode(b64))): return sv, False, "NVIDIA-SD3"
-            print(f"[IMG][NVIDIA skip {tag}] HTTP {r.status_code}")
-        except Exception as exc: print(f"[IMG][NVIDIA skip {tag}] {exc}")
-
+    # Tier 1 AI: Cloudflare FLUX.1-schnell (tanpa width/height agar tidak HTTP 400 — terbukti 6/6 sukses!)
     cfa, cft = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_API_TOKEN", "").strip()
     if cfa and cft and requests is not None:
-        try:
-            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cfa}/ai/run/@cf/black-forest-labs/flux-1-schnell", headers={"Authorization": f"Bearer {cft}"}, json={"prompt": full_prompt[:800], "num_steps": 6, "width": 768, "height": 1344}, timeout=50)
-            if r.status_code == 200:
-                raw = base64.b64decode(r.json().get("result", {}).get("image", "")) if "json" in r.headers.get("Content-Type", "") else r.content
-                if (sv := _save_img(stem, raw)): return sv, False, "CF-FLUX"
-            print(f"[IMG][CF skip {tag}] HTTP {r.status_code}")
-        except Exception as exc: print(f"[IMG][CF skip {tag}] {exc}")
+        for stp in (6, 4):
+            try:
+                r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cfa}/ai/run/@cf/black-forest-labs/flux-1-schnell", headers={"Authorization": f"Bearer {cft}"}, json={"prompt": full_prompt[:800], "steps": stp}, timeout=50)
+                if r.status_code == 200:
+                    raw = base64.b64decode(r.json().get("result", {}).get("image", "")) if "json" in r.headers.get("Content-Type", "") else r.content
+                    if (sv := _save_img(stem, raw)): return sv, False, "CF-FLUX"
+                print(f"[IMG][CF steps={stp} skip {tag}] HTTP {r.status_code}")
+            except Exception as exc: print(f"[IMG][CF skip {tag}] {exc}")
 
+    # Tier 2 AI: HuggingFace FLUX / SDXL
     hf = os.getenv("HF_TOKEN", "").strip()
     if hf and requests is not None:
         for mdl, pay in (("black-forest-labs/FLUX.1-schnell", {"inputs": full_prompt, "parameters": {"width": 768, "height": 1344}}), ("stabilityai/stable-diffusion-xl-base-1.0", {"inputs": full_prompt})):
@@ -97,6 +92,14 @@ def fetch_visual(tag: str, prompt: str, style: str, seed: int, allow_broll: bool
                 if r.status_code == 200 and (sv := _save_img(stem, r.content)): return sv, False, f"HF-{mdl.split('/')[-1][:8]}"
             except Exception as exc: print(f"[IMG][HF skip {tag}] {exc}")
 
+    # Tier 3 AI: NVIDIA NIM FLUX.1-schnell
+    nv = os.getenv("NVIDIA_API_KEY", "").strip()
+    if nv and requests is not None:
+        try:
+            r = requests.post("https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell", headers={"Authorization": f"Bearer {nv}", "Accept": "application/json"}, json={"prompt": full_prompt[:900], "width": 768, "height": 1344, "seed": seed, "steps": 4}, timeout=60)
+            if r.status_code == 200 and (b64 := r.json().get("image")) and (sv := _save_img(stem, base64.b64decode(b64))): return sv, False, "NVIDIA-FLUX"
+            print(f"[IMG][NVIDIA skip {tag}] HTTP {r.status_code}")
+        except Exception as exc: print(f"[IMG][NVIDIA skip {tag}] {exc}")
     for q in (kw, " ".join(kw.split()[:2]) or kw):
         sv, prov = _free_photo(q, stem, used)
         if sv: return sv, False, prov
