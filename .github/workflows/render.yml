@@ -19,8 +19,8 @@ jobs:
 
       - name: Install Python deps & rclone
         run: |
-          pip install edge-tts
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+          pip install --quiet edge-tts requests
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone fonts-dejavu-core
 
       - name: Detect Render Mode
         id: mode
@@ -33,6 +33,11 @@ jobs:
         env:
           HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python3 scripts/render_story.py
 
       - name: Generate AI Voice & Timings (Remotion)

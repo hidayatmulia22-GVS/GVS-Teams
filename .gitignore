@@ -1,0 +1,7 @@
+node_modules/
+out/
+src_backup_*/
+.env
+*.log
+__pycache__/
+.DS_Store
