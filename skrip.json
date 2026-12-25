@@ -1,37 +1,44 @@
 {
   "mode": "story",
-  "style": "cinematic",
+  "style": "news",
+  "bgm_mood": "news",
+  "voice_persona": "ardi_tegas",
+  "brand_signoff": "GVSTeams",
+  "signature_message": "Jangan cuma jadi penonton perubahan AI. Simpan video ini, kuasai alatnya hari ini.",
+  "signature_speaker": "siti_story",
   "scenes": [
     {
-      "headline": "THE APOCALYPSE",
-      "vo_text": "74.000 tahun lalu, ledakan supervolcano Toba hampir memusnahkan umat manusia dari muka bumi.",
-      "image_prompt": "Ultra-realistic satellite imagery of Lake Toba, massive volcanic crater, North Sumatra, topographic 3D map, cinematic lighting, 8k, national geographic style"
+      "headline": "BOMBASTIS AI 2026",
+      "speaker": "emma_enerjik",
+      "emotion": "shock",
+      "sfx": "news_sting",
+      "vo_text": "Stop! Mulai sekarang, bikin video kelas TV nggak butuh biaya sepeser pun!",
+      "image_prompt": "Breaking news broadcast studio desk glowing red and blue screens, dramatic journalism lighting"
     },
     {
-      "headline": "GLOBAL WINTER",
-      "vo_text": "Abu vulkaniknya menutupi atmosfer, memicu musim dingin global yang gelap dan mematikan.",
-      "image_prompt": "Satellite view of Earth from space, massive black ash cloud erupting from Southeast Asia, spreading across continents, dramatic shadows, realistic atmosphere"
+      "headline": "TIM AI OTOMATIS",
+      "speaker": "ardi_tegas",
+      "emotion": "authority",
+      "sfx": "whoosh",
+      "vo_text": "Cukup dari satu HP, mesin berita AI bisa riset, nulis, sampai edit otomatis.",
+      "image_prompt": "Modern Indonesian creator holding glowing smartphone in dark minimalist studio, cinematic rim light"
     },
     {
-      "headline": "AI REVOLUTION",
-      "vo_text": "Sekarang, kamu bisa menceritakan ulang sejarah ini dengan visual AI kelas dunia.",
-      "image_prompt": "Futuristic digital map of Indonesia, glowing lines, satellite data visualization, high-tech aesthetic, cinematic blue and orange tones"
+      "headline": "BANYAK SUARA GRATIS",
+      "speaker": "andrew_mentor",
+      "emotion": "hype",
+      "sfx": "pop",
+      "vo_text": "Delapan karakter suara berbeda, efek emosi, dan transisi cepat bikin penonton betah.",
+      "image_prompt": "Professional podcast condenser microphone glowing warm amber inside moody soundproof studio"
     },
     {
-      "headline": "MOBILE POWER",
-      "vo_text": "Hanya modal HP, bikin video sinematik bukan lagi mimpi bagi siapa saja.",
-      "image_prompt": "Person holding a high-end smartphone displaying a cinematic AI video of a volcano, professional studio lighting, bokeh background"
-    },
-    {
-      "headline": "EASY ACCESS",
-      "vo_text": "Pelajari rahasianya di Belajar Buat Video AI. Cuma 29 ribu rupiah, sekali bayar.",
-      "image_prompt": "Clean minimalist website interface on a laptop, showing 'Belajar Buat Video AI' logo, premium aesthetic, soft natural lighting"
-    },
-    {
-      "headline": "JOIN NOW",
-      "vo_text": "Klik link di bio. Kuasai masa depan konten dan mulai hasilkan karya hebatmu.",
-      "image_prompt": "Cinematic shot of a finger about to tap a 'Join Now' button on a glowing screen, satellite view of Earth in the background, epic scale"
+      "headline": "YANG CEPAT MENANG",
+      "speaker": "dimas_deep",
+      "emotion": "tension",
+      "sfx": "riser",
+      "vo_text": "Masalahnya bukan alatnya mahal, tapi siapa yang bergerak duluan sebelum semua orang sadar.",
+      "image_prompt": "Dramatic hourglass on dark glass table with golden sand reflecting city skyline at night"
     }
   ],
-  "_triggered_at": "2026-12-25 19:12:04 WIB"
+  "_triggered_at": "2026-12-25 20:20:06 WIB (Viral Studio v3.0)"
 }

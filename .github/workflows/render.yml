@@ -11,59 +11,67 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Node & Python
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-
-      - name: Install Python deps & rclone
-        run: |
-          pip install --quiet edge-tts requests
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone fonts-dejavu-core
-
       - name: Detect Render Mode
         id: mode
         run: |
-          M=$(python3 -c "import json; print(json.load(open('skrip.json')).get('mode','remotion'))")
+          M=$(python3 -c "import json; print(json.load(open('skrip.json')).get('mode','remotion').lower())")
           echo "type=$M" >> $GITHUB_OUTPUT
-
-      - name: Render Story Video (AI Image + FFmpeg)
-        if: steps.mode.outputs.type == 'story'
-        env:
-          HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python3 scripts/render_story.py
-
-      - name: Generate AI Voice & Timings (Remotion)
-        if: steps.mode.outputs.type != 'story'
-        env:
-          HF_TTS_URL: ${{ secrets.HF_TTS_URL }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python3 scripts/prepare_audio.py
-
-      - name: Install Remotion & Render MP4
-        if: steps.mode.outputs.type != 'story'
+      - name: Install Core Free Deps & rclone
         run: |
-          npm install
-          npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20
-
-      - name: Upload to Google Drive & Notify Discord
+          pip install --quiet -U edge-tts requests
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone fonts-dejavu-core
+      - name: Install Clipper & Whisper Deps
+        if: steps.mode.outputs.type == 'clipper' || steps.mode.outputs.type == 'ai_edit'
+        run: pip install --quiet -U yt-dlp faster-whisper
+      - name: Setup Google Drive Access (rclone)
         env:
           RCLONE_CONF_B64: ${{ secrets.RCLONE_CONF_B64 }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          YT_COOKIES_B64: ${{ secrets.YT_COOKIES_B64 }}
         run: |
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
-          OUTNAME="$(date +%Y%m%d)_GVS_REMOTION_$(date +%H%M%S).mp4"
+          [ -n "$YT_COOKIES_B64" ] && echo "$YT_COOKIES_B64" | base64 -d > ~/.yt_cookies.txt || true
+      - name: Render Story / News / Split / Drama (Viral Studio v3.0 - 100% FREE)
+        if: steps.mode.outputs.type == 'story'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python3 scripts/render_story.py
+      - name: Render Clipper / AI Edit (100% FREE)
+        if: steps.mode.outputs.type == 'clipper' || steps.mode.outputs.type == 'ai_edit'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python3 scripts/render_clipper.py
+      - name: Generate Free Multi-Voice Audio (Remotion)
+        if: steps.mode.outputs.type != 'story' && steps.mode.outputs.type != 'clipper' && steps.mode.outputs.type != 'ai_edit'
+        run: python3 scripts/prepare_audio.py
+      - name: Install Remotion & Render MP4
+        if: steps.mode.outputs.type != 'story' && steps.mode.outputs.type != 'clipper' && steps.mode.outputs.type != 'ai_edit'
+        run: |
+          npm install
+          npx remotion render src/index.ts GvsVideo out.mp4 --codec=h264 --crf=20
+      - name: Upload to Google Drive & Notify Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          MODE="${{ steps.mode.outputs.type }}"
+          OUTNAME="$(date +%Y%m%d)_GVS_${MODE^^}_$(date +%H%M%S).mp4"
           mv out.mp4 "$OUTNAME"
           rclone copy "$OUTNAME" gdrive:GVSTeams_Video/
           LINK=$(rclone link "gdrive:GVSTeams_Video/$OUTNAME")
-          curl -s -H "Content-Type: application/json" -X POST \
-            -d "{\"content\":\"Video Remotion Pro siap di Google Drive ($OUTNAME): $LINK\"}" \
-            "$DISCORD_WEBHOOK_URL"
+          INFO=""
+          [ -f work_studio/render_summary.txt ] && INFO=" ($(cat work_studio/render_summary.txt))"
+          MSG="Video GVSTeams siap [$OUTNAME]$INFO: $LINK"
+          PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'content': sys.argv[1]}))" "$MSG")
+          curl -s -H "Content-Type: application/json" -X POST -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
