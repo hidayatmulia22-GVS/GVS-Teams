@@ -3,40 +3,35 @@
   "style": "cinematic",
   "scenes": [
     {
-      "headline": "DANAU PALING MEMATIKAN",
-      "vo_text": "Tahukah kamu danau indah ini sebenarnya adalah kawah supervolcano paling mematikan di dunia?",
-      "image_prompt": "Aerial cinematic drone shot of Lake Toba caldera in North Sumatra at misty golden sunrise, towering volcanic cliffs surrounding deep blue water, dramatic volumetric fog, ultra detailed photorealistic 8k, no text, no watermark"
+      "headline": "THE APOCALYPSE",
+      "vo_text": "74.000 tahun lalu, ledakan supervolcano Toba hampir memusnahkan umat manusia dari muka bumi.",
+      "image_prompt": "Ultra-realistic satellite imagery of Lake Toba, massive volcanic crater, North Sumatra, topographic 3D map, cinematic lighting, 8k, national geographic style"
     },
     {
-      "headline": "LETUSAN 74.000 TAHUN LALU",
-      "vo_text": "Tujuh puluh empat ribu tahun lalu letusannya memuntahkan ribuan kilometer kubik magma ke langit.",
-      "image_prompt": "Colossal ancient supervolcano eruption at twilight, massive glowing magma fountain and towering pyroclastic ash cloud reaching stratosphere, violent volcanic lightning, epic apocalyptic scale, photorealistic cinema still, no text, no watermark"
+      "headline": "GLOBAL WINTER",
+      "vo_text": "Abu vulkaniknya menutupi atmosfer, memicu musim dingin global yang gelap dan mematikan.",
+      "image_prompt": "Satellite view of Earth from space, massive black ash cloud erupting from Southeast Asia, spreading across continents, dramatic shadows, realistic atmosphere"
     },
     {
-      "headline": "BUMI GELAP TOTAL",
-      "vo_text": "Debu vulkanik tebal menutup matahari dan memicu musim dingin ekstrem di seluruh bumi.",
-      "image_prompt": "Thick dark volcanic ash clouds blocking out the sun over a frozen prehistoric landscape, falling grey ash like snow, dim eerie amber horizon, bleak volcanic winter atmosphere, photorealistic 8k, no text, no watermark"
+      "headline": "AI REVOLUTION",
+      "vo_text": "Sekarang, kamu bisa menceritakan ulang sejarah ini dengan visual AI kelas dunia.",
+      "image_prompt": "Futuristic digital map of Indonesia, glowing lines, satellite data visualization, high-tech aesthetic, cinematic blue and orange tones"
     },
     {
-      "headline": "AMBANG KEPUNAHAN MANUSIA",
-      "vo_text": "Suhu global anjlok drastis hingga populasi manusia purba nyaris punah tersisa ribuan jiwa saja.",
-      "image_prompt": "Small group of prehistoric early humans huddled around a tiny campfire inside a rocky shelter during a freezing ash storm, dramatic chiaroscuro warm firelight against cold blue volcanic winter, cinematic film frame, no text, no watermark"
+      "headline": "MOBILE POWER",
+      "vo_text": "Hanya modal HP, bikin video sinematik bukan lagi mimpi bagi siapa saja.",
+      "image_prompt": "Person holding a high-end smartphone displaying a cinematic AI video of a volcano, professional studio lighting, bokeh background"
     },
     {
-      "headline": "LAHIRNYA KALDERA RAKSASA",
-      "vo_text": "Runtuhan kaldera raksasa itu kemudian terisi air hujan selama ribuan tahun menjadi Danau Toba.",
-      "image_prompt": "Majestic wide shot of a gigantic collapsed volcanic crater slowly filling with crystal clear rainwater under clearing storm clouds, lush green tropical hills emerging along the rim, epic cinematic scale, photorealistic 8k, no text, no watermark"
+      "headline": "EASY ACCESS",
+      "vo_text": "Pelajari rahasianya di Belajar Buat Video AI. Cuma 29 ribu rupiah, sekali bayar.",
+      "image_prompt": "Clean minimalist website interface on a laptop, showing 'Belajar Buat Video AI' logo, premium aesthetic, soft natural lighting"
     },
     {
-      "headline": "RAKSASA YANG TERTIDUR",
-      "vo_text": "Kini Toba tertidur tenang namun dapur magmanya masih aktif jauh di bawah Pulau Samosir.",
-      "image_prompt": "Split-level cinematic cross-section visual of serene Lake Toba and lush Samosir Island on top with glowing molten magma chamber pulsing deep beneath the earth crust below, dramatic contrast, hyper-detailed scientific visualization, no text, no watermark"
-    },
-    {
-      "headline": "SIAP HADAPI ALAM",
-      "vo_text": "Alam selalu memberi peringatan dini dan manusia wajib siap menghadapi skenario terburuknya.",
-      "image_prompt": "Lone hiker standing on a high mountain ridge overlooking Lake Toba under dramatic sunlit clouds breaking through storm skies, sense of awe and preparedness, cinematic wide angle lens, photorealistic 8k, no text, no watermark"
+      "headline": "JOIN NOW",
+      "vo_text": "Klik link di bio. Kuasai masa depan konten dan mulai hasilkan karya hebatmu.",
+      "image_prompt": "Cinematic shot of a finger about to tap a 'Join Now' button on a glowing screen, satellite view of Earth in the background, epic scale"
     }
   ],
-  "_triggered_at": "2026-12-25 18:58:56 WIB"
+  "_triggered_at": "2026-12-25 19:12:04 WIB"
 }
