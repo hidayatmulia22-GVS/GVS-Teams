@@ -1,41 +1,61 @@
 {
   "mode": "story",
   "style": "cinematic",
-  "bgm_mood": "cinematic",
-  "voice_persona": "ardi_deep",
-  "brand_signoff": "Belajar Buat Video AI",
-  "signature_message": "Mulai dari HP yang ada di tanganmu hari ini. Yang cepat belajar, dialah yang menang.",
+  "bgm_mood": "hype",
+  "voice_persona": "ardi_studio",
+  "brand_signoff": "GVSTeams",
+  "signature_message": "Kerja cerdas pakai AI, biar bisnis jalan pas Bos lagi santai.",
   "scenes": [
     {
-      "headline": "CUMA MODAL HP",
-      "emotion": "shock",
-      "vo_text": "Stop! Video peta satelit sinematik sekeren ini, ternyata cukup dibuat dari HP!",
-      "image_prompt": "Ultra realistic 3D topographic satellite map view of Indonesian archipelago from low orbit, glowing golden coastlines, volcanic islands, dramatic clouds, National Geographic style, 8k"
+      "headline": "CAPEK NGONTEN?",
+      "emotion": "empathy",
+      "vo_text": "Capek ya Bos, tiap hari mikirin konten tapi progresnya segitu-gitu aja?",
+      "image_prompt": "Exhausted creator sitting in front of multiple glowing screens, dark room, cinematic lighting, vertical 9:16.",
+      "broll_prompt": "Close up of tired eyes looking at a smartphone screen in a dark room."
     },
     {
-      "headline": "TANPA PC MAHAL",
-      "emotion": "authority",
-      "vo_text": "Banyak orang kira bikin video AI kayak gini butuh laptop mahal dan skill ribet.",
-      "image_prompt": "Detailed 3D aerial satellite view of Lake Toba volcanic caldera in North Sumatra, golden sunrise light over misty mountain terrain relief, ultra crisp photorealistic"
-    },
-    {
-      "headline": "SEMUA OTOMATIS",
-      "emotion": "neutral",
-      "vo_text": "Padahal ide, naskah, gambar, narator, sampai subtitle sekarang jalan otomatis dari HP.",
-      "image_prompt": "Futuristic glowing 3D satellite globe centered on Southeast Asia and Indonesia with golden fiber optic light arcs connecting islands over dark deep ocean, cinematic 8k"
-    },
-    {
-      "headline": "12 SKILL SIAP PAKAI",
+      "headline": "BURNOUT NYATA",
       "emotion": "tension",
-      "vo_text": "Di Belajar Buat Video AI, kamu dapat panduan lengkap plus dua belas skill siap pakai.",
-      "image_prompt": "Nighttime 3D satellite view of Java island and Jakarta metropolitan glowing golden city lights and highways from space, thin glowing clouds, hyper realistic 8k"
+      "vo_text": "Ngerjain riset sampai editing sendirian itu resep paling cepat buat tumbang.",
+      "image_prompt": "A person overwhelmed by floating digital icons and messy paperwork, cinematic blur, vertical 9:16.",
+      "broll_prompt": "Fast motion of a clock ticking on a cluttered office desk, dramatic shadows."
     },
     {
-      "headline": "RP 29 RIBU SEKALI",
+      "headline": "SOLUSI OTOMATIS",
       "emotion": "hype",
-      "vo_text": "Cuma dua puluh sembilan ribu sekali bayar, langsung siap bikin konten TikTok, Reels, dan Shorts.",
-      "image_prompt": "Dramatic aerial satellite shot of Mount Bromo volcanic crater in East Java at golden hour sunrise, glowing mist valleys, sharp shadows, National Geographic 8k"
+      "vo_text": "Gimana kalau ada tim AI yang handle semuanya secara otomatis buat Bos?",
+      "image_prompt": "Futuristic digital office with holographic AI assistants working, neon blue lighting, vertical 9:16.",
+      "broll_prompt": "Glowing neural network connections spreading across a digital world map."
+    },
+    {
+      "headline": "KANTOR DIGITAL",
+      "emotion": "authority",
+      "vo_text": "Sistem ini bikin kantor digital Bos tetap produktif walau Bos lagi tidur.",
+      "image_prompt": "A sleek modern smartphone showing an automated dashboard, cinematic depth of field, vertical 9:16.",
+      "broll_prompt": "A person sleeping peacefully while a laptop glows quietly in the background."
+    },
+    {
+      "headline": "KERJA CERDAS",
+      "emotion": "neutral",
+      "vo_text": "Dari riset tren sampai konten jadi, semua beres tanpa drama manual lagi.",
+      "image_prompt": "High-tech server room with glowing green lights, clean aesthetic, cinematic vertical 9:16.",
+      "broll_prompt": "Digital data particles flowing smoothly through fiber optic cables."
+    },
+    {
+      "headline": "UMKM ELITE",
+      "emotion": "hype",
+      "vo_text": "Saatnya UMKM Indonesia naik level pakai sistem konten masa depan ini.",
+      "image_prompt": "Successful Indonesian entrepreneur smiling, holding a tablet, modern office background, vertical 9:16.",
+      "broll_prompt": "An upward graph made of golden light particles rising rapidly."
+    },
+    {
+      "headline": "BANGUN SEKARANG",
+      "emotion": "authority",
+      "vo_text": "Klik link di bio dan mulai bangun tim AI Bos hari ini juga!",
+      "image_prompt": "Close up of a professional hand clicking a glowing Start button on a screen, vertical 9:16.",
+      "broll_prompt": "Minimalist logo animation with a professional tech glitch effect."
     }
   ],
-  "_triggered_at": "2026-12-25 22:01:23 WIB (Studio Clean v3.2 6/6 CF-FLUX)"
+  "voice": "id-ID-ArdiNeural",
+  "_triggered_at": "2026-12-27 07:04:09 WIB"
 }
